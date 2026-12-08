@@ -46,14 +46,18 @@ namespace Velsi.Typecraft.Editor.Welcome
 
         public static void ShowIfNeeded(bool installedSomething)
         {
-            string version = TypecraftDependencies.Version;
-            bool newVersion = EditorPrefs.GetString(SeenVersionKey, "") != version;
-            bool onStart = EditorPrefs.GetBool(ShowOnStartKey, false) && !SessionState.GetBool(SessionShownKey, false);
+            if (SessionState.GetBool(SessionShownKey, false))
+                return;
+
+            string version = TypecraftDependencies.Self?.version;
+            bool newVersion = version != null && EditorPrefs.GetString(SeenVersionKey, "") != version;
+            bool onStart = EditorPrefs.GetBool(ShowOnStartKey, false);
 
             if (installedSomething || newVersion || onStart)
             {
                 SessionState.SetBool(SessionShownKey, true);
-                EditorPrefs.SetString(SeenVersionKey, version);
+                if (version != null)
+                    EditorPrefs.SetString(SeenVersionKey, version);
                 Open();
             }
         }

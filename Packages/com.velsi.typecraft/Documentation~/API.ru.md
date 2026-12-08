@@ -2,7 +2,7 @@
 
 [Русский](API.ru.md) · [English](API.en.md) · [Руководство](Manual.ru.md) · [Manual](Manual.en.md) · [README](../README.md)
 
-Версия пакета `0.3.0` (до 1.0 публичный API может меняться). Unity 6000.0+, TextMeshPro (`com.unity.ugui` 2.0), пространство имён `Velsi.Typecraft.*`.
+Версия пакета `0.3.1` (до 1.0 публичный API может меняться). Unity 6000.0+, TextMeshPro (`com.unity.ugui` 2.0), пространство имён `Velsi.Typecraft.*`.
 
 Документ описывает всё публичное API пакета: рантайм, модуль диалогов и Editor-часть, включая точки встраивания (`[TypecraftMarkup]`, `TypecraftEditor.Edit`, `MarkupTextField`, `ITypecraftTab`). Примеры сверены с исходниками пакета; комментариев в коде нет намеренно. Фрагменты без обрамляющего типа (отдельные вызовы и присваивания) предполагается выполнять внутри метода.
 
@@ -27,7 +27,7 @@
 
 ## 1. Установка и зависимости
 
-Основной способ — архив `com.velsi.typecraft-0.3.0.tgz`: положить в `Packages/` проекта и поставить через `Package Manager → + → Install package from tarball…`. Подходят и embedded (папка в `Packages/`), и git-URL.
+Основной способ — архив `com.velsi.typecraft-0.3.1.tgz`: положить в `Packages/` проекта и поставить через `Package Manager → + → Install package from tarball…`. Подходят и embedded (папка в `Packages/`), и git-URL.
 
 При первой загрузке сборка `Velsi.Typecraft.Editor.Welcome` (без зависимостей, компилируется всегда) доставляет обязательное и открывает окно Welcome:
 
@@ -37,7 +37,7 @@
 | TMPEffects 0.3.2 | `Vendor~/com.luca3317.tmpeffects-0.3.2.tgz` копируется в `Packages/` проекта, `Client.Add("file:com.luca3317.tmpeffects-0.3.2.tgz")`; если копии нет — git-URL | тип `TMPEffects.Components.TMPAnimator` |
 | TMPEffects Required Resources | `AssetDatabase.ImportPackage(".../TMPEffects Required Resources.unitypackage", false)` | есть ассет `TMPEffectsSettings` |
 
-Каждый шаг пробуется один раз за сессию редактора (`SessionState`), в batch mode не запускается. Input System и Localization ставятся кнопками окна (`Client.Add`). Окно показывается при первой установке и при смене версии (по проекту, ключ с `PlayerSettings.productGUID`), вручную — `Help → Typecraft Welcome`.
+Каждый шаг пробуется один раз за сессию редактора (`SessionState`), в batch mode не запускается. Input System и Localization ставятся кнопками окна (`Client.Add`). Окно открывается само не чаще раза за сессию редактора (флаг в `SessionState`) и только если в этой сессии что-то поставлено автоматически, сменилась версия пакета (по проекту, ключ с `PlayerSettings.productGUID`) или включена галочка «показывать при каждом запуске»; перекомпиляция и перезагрузка домена его повторно не открывают. Вручную — `Help → Typecraft Welcome`.
 
 Весь код, использующий TMPEffects, Input System и Localization, закрыт define-символами (раздел 2), поэтому пакет компилируется и до установки зависимостей.
 

@@ -27,7 +27,7 @@ manual is within reach.
 
 ## 0. Installation and the Welcome window
 
-1. Put `com.velsi.typecraft-0.3.0.tgz` into the project's `Packages/` folder.
+1. Put `com.velsi.typecraft-0.3.1.tgz` into the project's `Packages/` folder.
 2. `Window → Package Manager → + → Install package from tarball…` → pick the file.
 3. Wait for the recompile. Typecraft installs TMP Essential Resources, TMPEffects (from the copy bundled
    in the package, no internet needed) and the TMPEffects resources, then opens the **Welcome** window.
@@ -46,7 +46,8 @@ The screenshot shows the Russian UI; switch to English with **EN** in the top ri
 - **Documentation** — the manual and API in the chosen language, art rules.
 - **RU / EN** — window language; the checkbox at the bottom shows the window every time Unity starts.
 
-The window opens by itself on first install and after a version upgrade; manually —
+The window opens by itself at most once per Unity session: after an automatic install, after a version
+upgrade or with the checkbox on; a recompile does not reopen it. Manually —
 `Help → Typecraft Welcome` or `Tools → Typecraft → Welcome`.
 
 ---

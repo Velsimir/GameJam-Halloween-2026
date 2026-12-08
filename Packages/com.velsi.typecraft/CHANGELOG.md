@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.1]
+
+### Fixed
+- Welcome window reopened after every recompile until the editor was closed, once anything had been installed automatically in the session. It now opens by itself at most once per editor session: after an automatic install in this session, after a package version change or with "Show every time Unity starts" on.
+- A version change is no longer detected while the package info is not available yet, so the window does not open for an unknown version.
+
 ## [0.3.0]
 
 ### Added

@@ -2,7 +2,7 @@
 
 [Русский](API.ru.md) · [English](API.en.md) · [Руководство](Manual.ru.md) · [Manual](Manual.en.md) · [README](../README.md)
 
-Package version `0.3.0` (the public API may change before 1.0). Unity 6000.0+, TextMeshPro (`com.unity.ugui` 2.0), namespace `Velsi.Typecraft.*`.
+Package version `0.3.1` (the public API may change before 1.0). Unity 6000.0+, TextMeshPro (`com.unity.ugui` 2.0), namespace `Velsi.Typecraft.*`.
 
 This document describes the whole public API of the package: the runtime, the dialogue module and the Editor part, including the embedding points (`[TypecraftMarkup]`, `TypecraftEditor.Edit`, `MarkupTextField`, `ITypecraftTab`). Examples were checked against the package sources; the code has no comments on purpose. Fragments without an enclosing type (standalone calls and assignments) are meant to run inside a method.
 
@@ -27,7 +27,7 @@ This document describes the whole public API of the package: the runtime, the di
 
 ## 1. Installation and dependencies
 
-The main way is the `com.velsi.typecraft-0.3.0.tgz` archive: put it into the project's `Packages/` and install with `Package Manager → + → Install package from tarball…`. Embedded (a folder in `Packages/`) and git URL work too.
+The main way is the `com.velsi.typecraft-0.3.1.tgz` archive: put it into the project's `Packages/` and install with `Package Manager → + → Install package from tarball…`. Embedded (a folder in `Packages/`) and git URL work too.
 
 On first load the `Velsi.Typecraft.Editor.Welcome` assembly (no dependencies, always compiles) installs the required parts and opens the Welcome window:
 
@@ -37,7 +37,7 @@ On first load the `Velsi.Typecraft.Editor.Welcome` assembly (no dependencies, al
 | TMPEffects 0.3.2 | `Vendor~/com.luca3317.tmpeffects-0.3.2.tgz` is copied into the project's `Packages/`, `Client.Add("file:com.luca3317.tmpeffects-0.3.2.tgz")`; without the copy — the git URL | type `TMPEffects.Components.TMPAnimator` |
 | TMPEffects Required Resources | `AssetDatabase.ImportPackage(".../TMPEffects Required Resources.unitypackage", false)` | a `TMPEffectsSettings` asset exists |
 
-Each step is tried once per editor session (`SessionState`) and never runs in batch mode. Input System and Localization install with the window's buttons (`Client.Add`). The window shows on first install and on a version change (per project, keyed by `PlayerSettings.productGUID`); manually — `Help → Typecraft Welcome`.
+Each step is tried once per editor session (`SessionState`) and never runs in batch mode. Input System and Localization install with the window's buttons (`Client.Add`). The window opens by itself at most once per editor session (a `SessionState` flag) and only when something was installed automatically in this session, the package version changed (per project, keyed by `PlayerSettings.productGUID`) or the "show every time Unity starts" checkbox is on; recompiles and domain reloads do not reopen it. Manually — `Help → Typecraft Welcome`.
 
 All code that uses TMPEffects, Input System and Localization is behind define symbols (section 2), so the package compiles before the dependencies are installed.
 
