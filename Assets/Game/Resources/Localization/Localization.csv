@@ -151,3 +151,6 @@ diary.line.hang_keys,Дневник: действие,I hung the keys on the hoo
 diary.line.fridge_stock,Дневник: действие,I put the groceries away.,Разложил продукты.,
 ui.diary.prev,Дневник: назад,Back,Назад,
 ui.diary.next,Дневник: вперёд,Next,Вперёд,
+ui.interact.peephole,Подсказка: посмотреть в глазок,TODO: Look through the peephole {key:Interact},TODO: Посмотреть в глазок {key:Interact},
+ui.interact.light_on,TODO: Подсказка: включить свет,Turn on the light {key:Interact},Включить свет {key:Interact},
+ui.interact.light_off,TODO: Подсказка: выключить свет,Turn off the light {key:Interact},Выключить свет {key:Interact},

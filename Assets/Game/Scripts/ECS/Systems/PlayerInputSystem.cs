@@ -52,7 +52,9 @@ namespace Game.Scripts.ECS.Systems
                 horizontalMovement.Direction = blocked ? Vector2.zero : _inputService.Move.CurrentValue;
 
                 ref InteractInput interactInput = ref _interactPool.Get(entity);
-                interactInput.IsInteractPressed = (blocked == false || _interactWhenBlockedPool.Has(entity)) && justPressed;
+                bool canInteract = blocked == false || _interactWhenBlockedPool.Has(entity);
+                interactInput.IsInteractPressed = canInteract && justPressed;
+                interactInput.IsInteractHeld = canInteract && isPressed;
             }
         }
     }

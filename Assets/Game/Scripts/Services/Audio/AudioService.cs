@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Game.Scripts.Configs;
 using Game.Scripts.Configs.Audio;
 using UnityEngine;
+using UnityEngine.Audio;
 using Zenject;
 using Object = UnityEngine.Object;
 
@@ -88,6 +89,11 @@ namespace Game.Scripts.Services.Audio
             {
                 if (voice.Active) voice.RequestStop(fadeOut);
             }
+        }
+
+        public void TransitionTo(AudioMixerSnapshot snapshot, float seconds)
+        {
+            if (snapshot != null) snapshot.TransitionTo(Mathf.Max(0f, seconds));
         }
 
         public void Tick()

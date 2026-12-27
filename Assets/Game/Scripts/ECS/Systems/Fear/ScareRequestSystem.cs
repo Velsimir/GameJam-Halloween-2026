@@ -23,7 +23,7 @@ namespace Game.Scripts.ECS.Systems.Fear
         public void Init(IEcsSystems systems)
         {
             EcsWorld world = systems.GetWorld();
-            _requestFilter = world.Filter<ScareRequest>().End();
+            _requestFilter = world.Filter<ScareRequest>().Exc<ScareSuppressed>().End();
             _playerFilter = world.Filter<PlayerTag>().Inc<FearFactor>().End();
             _requestPool = world.GetPool<ScareRequest>();
             _fearPool = world.GetPool<FearFactor>();
@@ -34,7 +34,11 @@ namespace Game.Scripts.ECS.Systems.Fear
         {
             foreach (int requestEntity in _requestFilter)
             {
-                float strength = _requestPool.Get(requestEntity).Strength;
+                ScareRequest request = _requestPool.Get(requestEntity);
+                if (request.Prepare)
+                    continue;
+
+                float strength = request.Strength;
 
                 foreach (int player in _playerFilter)
                 {

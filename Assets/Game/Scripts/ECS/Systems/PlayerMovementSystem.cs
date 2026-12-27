@@ -1,4 +1,5 @@
 using Game.Scripts.Configs;
+using Game.Scripts.ECS.Components.Fear;
 using Game.Scripts.ECS.Components.Movement;
 using Game.Scripts.ECS.Components.Player;
 using Leopotam.EcsLite;
@@ -15,6 +16,7 @@ namespace Game.Scripts.ECS.Systems
         private EcsPool<PlayerRefs> _poolPlayerRef;
         private EcsPool<VerticalMovement> _poolVerticalMovement;
         private EcsPool<LookRotation> _poolLookRotation;
+        private EcsPool<FearEffects> _poolFearEffects;
 
         public PlayerMovementSystem(PlayerConfig playerConfig)
         {
@@ -29,6 +31,7 @@ namespace Game.Scripts.ECS.Systems
             _poolPlayerRef = world.GetPool<PlayerRefs>();
             _poolVerticalMovement = world.GetPool<VerticalMovement>();
             _poolLookRotation = world.GetPool<LookRotation>();
+            _poolFearEffects = world.GetPool<FearEffects>();
         }
 
         public void Run(IEcsSystems systems)
@@ -40,16 +43,19 @@ namespace Game.Scripts.ECS.Systems
                 ref var verticalMovement = ref _poolVerticalMovement.Get(entity);
                 ref var lookRotation = ref _poolLookRotation.Get(entity);
                 
-                Move(ref horizontalMovement, ref verticalMovement,ref lookRotation, ref playerRef);
+                float speedMultiplier = _poolFearEffects.Has(entity) ? _poolFearEffects.Get(entity).MoveSpeedMultiplier : 1f;
+                if (speedMultiplier <= 0f) speedMultiplier = 1f;
+
+                Move(ref horizontalMovement, ref verticalMovement,ref lookRotation, ref playerRef, speedMultiplier);
             }
         }
 
-        private void Move(ref HorizontalMovement horizontalMovement, ref VerticalMovement verticalMovement, ref LookRotation lookRotation, ref PlayerRefs playerRef)
+        private void Move(ref HorizontalMovement horizontalMovement, ref VerticalMovement verticalMovement, ref LookRotation lookRotation, ref PlayerRefs playerRef, float speedMultiplier)
         {
             Vector3 move = new Vector3(horizontalMovement.Direction.x, 0, horizontalMovement.Direction.y);
             move = Quaternion.Euler(0, lookRotation.Yaw, 0) * move;
             move = Vector3.ClampMagnitude(move, 1f);
-            move *= _playerConfig.Speed;
+            move *= _playerConfig.Speed * speedMultiplier;
             move += verticalMovement.Velocity;
             playerRef.CharacterController.Move(move * Time.deltaTime);
             verticalMovement.IsGrounded = playerRef.CharacterController.isGrounded;

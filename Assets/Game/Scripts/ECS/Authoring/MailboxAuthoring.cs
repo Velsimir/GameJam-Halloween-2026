@@ -9,6 +9,8 @@ namespace Game.Scripts.ECS.Authoring
         [SerializeField] private string _defaultLetterKey = "ui.thought.mailbox_empty";
         [SerializeField] private string _openStepId;
 
+        protected override bool AllowCreep => false;
+
         protected override void AddSpecificTag(EcsWorld world, int entity)
         {
             base.AddSpecificTag(world, entity);

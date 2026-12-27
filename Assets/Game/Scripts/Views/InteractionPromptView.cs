@@ -13,6 +13,7 @@ namespace Game.Scripts.Views
         [SerializeField] private CanvasGroup _promptGroup;
         [SerializeField] private TypecraftText _text;
         [SerializeField] private Image _crosshair;
+        [SerializeField] private Image _holdRing;
 
         [Inject] private GameConfigs _gameConfigs;
 
@@ -29,6 +30,15 @@ namespace Game.Scripts.Views
             _visible = false;
         }
 
+        public void SetHoldProgress(float progress)
+        {
+            if (_holdRing == null) return;
+
+            bool visible = progress > 0f;
+            if (_holdRing.enabled != visible) _holdRing.enabled = visible;
+            if (visible) _holdRing.fillAmount = Mathf.Clamp01(progress);
+        }
+
         public void SetCrosshairVisible(bool visible)
         {
             _crosshair.enabled = visible;
@@ -37,6 +47,7 @@ namespace Game.Scripts.Views
         private void Awake()
         {
             _promptGroup.alpha = 0f;
+            if (_holdRing != null) _holdRing.enabled = false;
         }
 
         private void Update()

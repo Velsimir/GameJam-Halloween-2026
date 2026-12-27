@@ -14,6 +14,8 @@ namespace Game.Scripts.ECS.Authoring
         [SerializeField] private string _fullThoughtKey = "ui.thought.fridge_full";
         [SerializeField] private string _stockStepId;
 
+        protected override bool AllowCreep => false;
+
         protected override void AddSpecificTag(EcsWorld world, int entity)
         {
             base.AddSpecificTag(world, entity);

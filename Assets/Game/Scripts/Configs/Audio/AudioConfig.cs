@@ -46,6 +46,27 @@ namespace Game.Scripts.Configs.Audio
         [SerializeField] private SoundDefinition _footstep;
         [SerializeField, Range(0f, 1f)] private float _footstepPan = 0.25f;
 
+        [Header("Footstep echo")]
+        [SerializeField] private SoundDefinition _echoSound;
+        [SerializeField, Min(0f)] private float _echoDelayMin = 0.35f;
+        [SerializeField, Min(0f)] private float _echoDelayMax = 0.5f;
+        [SerializeField, Range(0f, 1f)] private float _echoVolume = 0.45f;
+        [SerializeField, Range(0.5f, 1.5f)] private float _echoPitch = 0.92f;
+        [SerializeField, Min(0f)] private float _echoDistance = 3.5f;
+        [SerializeField, Min(0f)] private float _echoSideOffset = 0.3f;
+        [SerializeField, Min(0.1f), Tooltip("Столько секунд без шага = остановился")] private float _echoStopGap = 0.8f;
+        [SerializeField, Range(0f, 1f)] private float _echoExtraChance = 0.35f;
+        [SerializeField, Min(0f)] private float _echoExtraDelayMin = 0.15f;
+        [SerializeField, Min(0f)] private float _echoExtraDelayMax = 0.45f;
+
+        [Header("Scare")]
+        [SerializeField] private AudioMixerSnapshot _normalSnapshot;
+        [SerializeField] private AudioMixerSnapshot _scareSilenceSnapshot;
+        [SerializeField] private AudioMixerSnapshot _scareTailSnapshot;
+        [SerializeField] private SoundDefinition _scareSting;
+        [SerializeField] private SoundDefinition _scareHeartbeat;
+        [SerializeField] private SoundDefinition _falseAlarm;
+
         [Header("Fear breath")]
         [SerializeField] private SoundDefinition _breath;
         [SerializeField, Range(0f, 1f)] private float _breathStartFear = 0.15f;
@@ -67,6 +88,23 @@ namespace Game.Scripts.Configs.Audio
         public SoundDefinition Background => _background;
         public SoundDefinition Footstep => _footstep;
         public float FootstepPan => _footstepPan;
+        public SoundDefinition EchoSound => _echoSound;
+        public float EchoDelayMin => Mathf.Min(_echoDelayMin, _echoDelayMax);
+        public float EchoDelayMax => Mathf.Max(_echoDelayMin, _echoDelayMax);
+        public float EchoVolume => _echoVolume;
+        public float EchoPitch => _echoPitch;
+        public float EchoDistance => _echoDistance;
+        public float EchoSideOffset => _echoSideOffset;
+        public float EchoStopGap => _echoStopGap;
+        public float EchoExtraChance => _echoExtraChance;
+        public float EchoExtraDelayMin => Mathf.Min(_echoExtraDelayMin, _echoExtraDelayMax);
+        public float EchoExtraDelayMax => Mathf.Max(_echoExtraDelayMin, _echoExtraDelayMax);
+        public AudioMixerSnapshot NormalSnapshot => _normalSnapshot;
+        public AudioMixerSnapshot ScareSilenceSnapshot => _scareSilenceSnapshot;
+        public AudioMixerSnapshot ScareTailSnapshot => _scareTailSnapshot;
+        public SoundDefinition ScareSting => _scareSting;
+        public SoundDefinition ScareHeartbeat => _scareHeartbeat;
+        public SoundDefinition FalseAlarm => _falseAlarm;
         public SoundDefinition Breath => _breath;
         public float BreathStartFear => _breathStartFear;
         public float BreathStopFear => _breathStopFear;

@@ -153,6 +153,9 @@ namespace Game.Scripts.ECS.Systems.Transition
                 _poolVertical.Get(entity).Velocity = Vector3.zero;
 
             _world.RequestThought(transitioning.EnterThoughtKey);
+
+            if (transitioning.ArriveSound != null && transitioning.ArriveSoundAnchor != null)
+                _audio.PlayAt(transitioning.ArriveSound, transitioning.ArriveSoundAnchor.position);
         }
 
         private static float Progress(float timer, float duration)

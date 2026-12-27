@@ -36,6 +36,7 @@ namespace Game.Scripts.ECS.Systems.Anomalies
                     continue;
 
                 PlayerRefs refs = _poolRefs.Get(player);
+                Transform ignore = refs.CharacterController != null ? refs.CharacterController.transform : null;
 
                 foreach (int entity in _anomalyFilter)
                 {
@@ -44,45 +45,14 @@ namespace Game.Scripts.ECS.Systems.Anomalies
                     if (anomaly.Seen || anomaly.Target == null || anomaly.Target.activeInHierarchy == false)
                         continue;
 
-                    if (IsSeen(refs, anomaly) == false)
+                    if (LineOfSight.CanSee(refs.HeadTransform, anomaly.Target.transform, anomaly.Renderer,
+                            anomaly.MaxDistance, anomaly.ViewAngle, ignore, _hits) == false)
                         continue;
 
                     anomaly.Seen = true;
                     _world.RequestThought(anomaly.ThoughtKey);
                 }
             }
-        }
-
-        private bool IsSeen(PlayerRefs refs, Anomaly anomaly)
-        {
-            Transform head = refs.HeadTransform;
-            Vector3 origin = head.position;
-            Vector3 point = anomaly.Renderer != null ? anomaly.Renderer.bounds.center : anomaly.Target.transform.position;
-            Vector3 toPoint = point - origin;
-            float distance = toPoint.magnitude;
-
-            if (distance > anomaly.MaxDistance || distance < 0.01f)
-                return false;
-
-            if (Vector3.Angle(head.forward, toPoint) > anomaly.ViewAngle)
-                return false;
-
-            int count = Physics.RaycastNonAlloc(origin, toPoint / distance, _hits, distance, ~0, QueryTriggerInteraction.Ignore);
-
-            for (int i = 0; i < count; i++)
-            {
-                Transform other = _hits[i].collider.transform;
-
-                if (other.IsChildOf(anomaly.Target.transform) || anomaly.Target.transform.IsChildOf(other))
-                    continue;
-
-                if (refs.CharacterController != null && other.IsChildOf(refs.CharacterController.transform))
-                    continue;
-
-                return false;
-            }
-
-            return true;
         }
     }
 }

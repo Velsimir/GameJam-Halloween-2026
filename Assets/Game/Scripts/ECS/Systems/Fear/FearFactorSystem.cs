@@ -31,8 +31,11 @@ namespace Game.Scripts.ECS.Systems.Fear
             foreach (int entity in _filter)
             {
                 ref FearFactor fear = ref _fearPool.Get(entity);
-                float target = Mathf.Clamp01(_contactPool.Get(entity).Target) * _config.MaxValue;
-                float speed = fear.Value < target ? _config.GrowthSpeed : _config.DecaySpeed;
+                ref FearZoneContact contact = ref _contactPool.Get(entity);
+                float target = Mathf.Clamp01(contact.Target) * _config.MaxValue;
+                float speed = fear.Value < target
+                    ? _config.GrowthSpeed
+                    : _config.DecaySpeed * Mathf.Max(1f, contact.DecayMultiplier);
                 fear.Value = Mathf.MoveTowards(fear.Value, target, speed * Time.deltaTime);
             }
         }

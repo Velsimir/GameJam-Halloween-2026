@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2061cd4705ff65549b6ca5437197afaf, type: 3}
+  m_Name: AtmosphereConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Configs.AtmosphereConfig
+  _vhsWeightAt0: 0
+  _vhsWeightAt1: 0.45
+  _flickerSpeedAt0: 0.6
+  _flickerSpeedAt1: 2
+  _flickerDepthAt0: 0.5
+  _flickerDepthAt1: 1.6
+  _flickerDropoutAt0: 0.3
+  _flickerDropoutAt1: 3
+  _ambientIntervalAt0: 1.5
+  _ambientIntervalAt1: 0.5
+  _echoChanceAt0: 0.5
+  _echoChanceAt1: 2
+  _anomalyFlickerRadius: 3.5
+  _anomalyFlickerCheckInterval: 0.25

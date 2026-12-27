@@ -14,6 +14,7 @@ namespace Game.Scripts.ECS.Systems.Audio
         private readonly FearConfig _fearConfig;
         private readonly IAudioService _audio;
         private readonly int _day;
+        private readonly float _intervalScale;
 
         private EcsFilter _emitterFilter;
         private EcsFilter _playerFilter;
@@ -21,8 +22,9 @@ namespace Game.Scripts.ECS.Systems.Audio
         private EcsPool<PlayerRefs> _poolRefs;
         private EcsPool<FearFactor> _poolFear;
 
-        public AmbientEmitterSystem(FearConfig fearConfig, IAudioService audio, int day)
+        public AmbientEmitterSystem(FearConfig fearConfig, IAudioService audio, int day, float intervalScale = 1f)
         {
+            _intervalScale = intervalScale > 0f ? intervalScale : 1f;
             _fearConfig = fearConfig;
             _audio = audio;
             _day = day;
@@ -42,19 +44,21 @@ namespace Game.Scripts.ECS.Systems.Audio
         {
             foreach (int player in _playerFilter)
             {
-                Transform head = _poolRefs.Get(player).HeadTransform;
+                PlayerRefs refs = _poolRefs.Get(player);
+                Transform head = refs.HeadTransform;
+                Transform view = refs.CameraView != null ? refs.CameraView : head;
                 float fear = _poolFear.Has(player)
                     ? Mathf.Clamp01(_poolFear.Get(player).Value / Mathf.Max(0.0001f, _fearConfig.MaxValue))
                     : 0f;
 
                 foreach (int entity in _emitterFilter)
-                    Tick(ref _poolEmitter.Get(entity), head, fear);
+                    Tick(ref _poolEmitter.Get(entity), head, view, fear);
 
                 return;
             }
         }
 
-        private void Tick(ref AmbientEmitter emitter, Transform head, float fear)
+        private void Tick(ref AmbientEmitter emitter, Transform head, Transform view, float fear)
         {
             AmbientEmitterProfile profile = emitter.Profile;
             if (emitter.Inside == false || _day < profile.MinDay)
@@ -64,20 +68,27 @@ namespace Game.Scripts.ECS.Systems.Audio
             }
 
             if (emitter.Timer < 0f)
-                emitter.Timer = RollInterval(profile, fear);
+                emitter.Timer = RollInterval(profile, fear) * _intervalScale;
 
             emitter.Timer -= Time.deltaTime;
             if (emitter.Timer > 0f) return;
 
-            emitter.Timer = RollInterval(profile, fear);
-            Emit(profile, emitter.Point, head);
+            emitter.Timer = RollInterval(profile, fear) * _intervalScale;
+            Emit(profile, emitter.Point, head, view);
         }
 
-        private void Emit(AmbientEmitterProfile profile, Transform point, Transform head)
+        private void Emit(AmbientEmitterProfile profile, Transform point, Transform head, Transform view)
         {
             if (profile.Mode == AmbientEmitterMode.AtPoint)
             {
                 _audio.PlayAt(profile.Sound, point.position);
+                return;
+            }
+
+            if (profile.Mode == AmbientEmitterMode.BehindCamera)
+            {
+                _audio.PlayAt(profile.Sound, AudioPlacement.BehindView(view, profile.ConeAngle,
+                    profile.DistanceMin, profile.DistanceMax, profile.VerticalScale));
                 return;
             }
 

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Configs.Scenario.DayScenario
   _day: 2
   _titleKey: ui.day.title
+  _tension: 0.4
   _diary:
     _dateOverride: 
     _narrativeKeys:
@@ -533,6 +534,8 @@ MonoBehaviour:
       type: {class: ScareAction, ns: Game.Scripts.Configs.Scenario.Actions, asm: Assembly-CSharp}
       data:
         _strength: 0.35
+        _prepare: 0
+        _ignoreCooldown: 0
     - rid: 3000000000000000013
       type: {class: ThoughtAction, ns: Game.Scripts.Configs.Scenario.Actions, asm: Assembly-CSharp}
       data:

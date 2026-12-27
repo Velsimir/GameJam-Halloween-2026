@@ -8,6 +8,8 @@ namespace Game.Scripts.ECS.Authoring
     public class ScareZoneAuthoring : MonoBehaviour
     {
         [SerializeField, Range(0f, 1f)] private float _strength = 1f;
+        [SerializeField, Tooltip("Три фазы: тишина → удар → хвост")] private bool _prepare;
+        [SerializeField, Tooltip("Не учитывать кулдаун скримеров")] private bool _ignoreCooldown;
 
         [Inject] private IEcsWorldProvider _ecsWorldProvider;
 
@@ -17,7 +19,10 @@ namespace Game.Scripts.ECS.Authoring
             if (other.GetComponentInParent<PlayerAuthoring>() == null) return;
 
             var world = _ecsWorldProvider.World;
-            world.GetPool<ScareRequest>().Add(world.NewEntity()).Strength = _strength;
+            ref ScareRequest request = ref world.GetPool<ScareRequest>().Add(world.NewEntity());
+            request.Strength = _strength;
+            request.Prepare = _prepare;
+            request.IgnoreBudget = _ignoreCooldown;
         }
     }
 }

@@ -1330,3 +1330,30 @@ MonoBehaviour:
       _text: Next
     - _locale: ru
       _text: "\u0412\u043F\u0435\u0440\u0451\u0434"
+  - _key: ui.interact.peephole
+    _comment: "\u041F\u043E\u0434\u0441\u043A\u0430\u0437\u043A\u0430: \u043F\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C
+      \u0432 \u0433\u043B\u0430\u0437\u043E\u043A"
+    _values:
+    - _locale: en
+      _text: 'TODO: Look through the peephole {key:Interact}'
+    - _locale: ru
+      _text: "TODO: \u041F\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C
+        \u0432 \u0433\u043B\u0430\u0437\u043E\u043A {key:Interact}"
+  - _key: ui.interact.light_on
+    _comment: "TODO: \u041F\u043E\u0434\u0441\u043A\u0430\u0437\u043A\u0430: \u0432\u043A\u043B\u044E\u0447\u0438\u0442\u044C
+      \u0441\u0432\u0435\u0442"
+    _values:
+    - _locale: en
+      _text: Turn on the light {key:Interact}
+    - _locale: ru
+      _text: "\u0412\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0441\u0432\u0435\u0442
+        {key:Interact}"
+  - _key: ui.interact.light_off
+    _comment: "TODO: \u041F\u043E\u0434\u0441\u043A\u0430\u0437\u043A\u0430: \u0432\u044B\u043A\u043B\u044E\u0447\u0438\u0442\u044C
+      \u0441\u0432\u0435\u0442"
+    _values:
+    - _locale: en
+      _text: Turn off the light {key:Interact}
+    - _locale: ru
+      _text: "\u0412\u044B\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0441\u0432\u0435\u0442
+        {key:Interact}"

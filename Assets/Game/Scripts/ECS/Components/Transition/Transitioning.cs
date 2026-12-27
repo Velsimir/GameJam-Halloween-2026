@@ -1,3 +1,4 @@
+using Game.Scripts.Configs.Audio;
 using Game.Scripts.Configs.Scenario;
 using UnityEngine;
 
@@ -19,5 +20,7 @@ namespace Game.Scripts.ECS.Components.Transition
         public string EnterThoughtKey;
         public DayEpisode Episode;
         public string StepId;
+        public SoundDefinition ArriveSound;
+        public Transform ArriveSoundAnchor;
     }
 }

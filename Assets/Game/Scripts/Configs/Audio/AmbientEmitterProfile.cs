@@ -5,7 +5,8 @@ namespace Game.Scripts.Configs.Audio
     public enum AmbientEmitterMode
     {
         AtPoint,
-        AroundPlayer
+        AroundPlayer,
+        BehindCamera
     }
 
     [CreateAssetMenu(fileName = "AmbientEmitter", menuName = "Configs/Audio/AmbientEmitterProfile")]
@@ -24,6 +25,10 @@ namespace Game.Scripts.Configs.Audio
         [SerializeField, Min(0.5f)] private float _distanceMin = 2f;
         [SerializeField, Min(0.5f)] private float _distanceMax = 4f;
 
+        [Header("Behind camera (дистанция — Distance Min/Max)")]
+        [SerializeField, Range(5f, 90f), Tooltip("Полуугол конуса за спиной камеры")] private float _coneAngle = 60f;
+        [SerializeField, Range(0f, 1f), Tooltip("0 = на уровне ушей, 1 = конус целиком по вертикали")] private float _verticalScale = 0.3f;
+
         public SoundDefinition Sound => _sound;
         public AmbientEmitterMode Mode => _mode;
         public int MinDay => _minDay;
@@ -34,5 +39,7 @@ namespace Game.Scripts.Configs.Audio
         public float AngleMax => Mathf.Max(_angleMin, _angleMax);
         public float DistanceMin => Mathf.Min(_distanceMin, _distanceMax);
         public float DistanceMax => Mathf.Max(_distanceMin, _distanceMax);
+        public float ConeAngle => _coneAngle;
+        public float VerticalScale => _verticalScale;
     }
 }

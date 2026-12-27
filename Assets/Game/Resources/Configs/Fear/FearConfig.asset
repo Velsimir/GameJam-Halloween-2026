@@ -21,6 +21,119 @@ MonoBehaviour:
   _scareRotationAmplitude: 4
   _scareFovAmplitude: 12
   _scareFrequency: 28
+  _silenceDuration: 1.5
+  _silenceTransition: 0.25
+  _tailDuration: 3
+  _tailTransition: 0.4
+  _returnTransition: 1.5
+  _scareCooldown: 45
+  _cooldownMode: 0
+  _falseAlarmConeAngle: 70
+  _falseAlarmDistanceMin: 2.5
+  _falseAlarmDistanceMax: 4.5
+  _falseAlarmVolume: 0.6
+  _falseAlarmVerticalScale: 0.3
+  _lookLagThreshold: 0.4
+  _lookLagMax: 0.16
+  _lookLagCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _moveSlowThreshold: 0.5
+  _moveSpeedAtMax: 0.65
+  _moveSlowCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _tremorThreshold: 0.55
+  _tremorHoldMin: 0.35
+  _tremorHoldMax: 1.2
+  _tremorCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _fearThoughtThreshold: 0.6
+  _fearThoughtSuffix: _fear
+  _ambientIllumination: 0
+  _occludedLightFactor: 0.08
+  _directionalWeight: 0.2
+  _lightCacheRefresh: 2
+  _darkThreshold: 0.12
+  _darkFull: 0.03
+  _litThreshold: 0.6
+  _darknessWeight: 0.3
+  _anomalyGazeWeight: 0.45
+  _anomalyGazeRamp: 3
+  _anomalyGazeDecay: 1.5
+  _anomalyGazeAngle: 30
+  _exposedBackWeight: 0.3
+  _exposedBackDelay: 4
+  _exposedBackRamp: 3
+  _exposedBackDistance: 4
+  _exposedBackConeAngle: 60
+  _exposedBackMaxIllumination: 0.2
+  _litDecayMultiplier: 1.8
+  _bedDecayMultiplier: 3
   _vignetteMax: 0.5
   _vignetteSmoothness: 0.5
   _filmGrainMax: 0.6

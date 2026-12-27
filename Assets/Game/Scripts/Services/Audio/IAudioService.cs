@@ -1,5 +1,6 @@
 using Game.Scripts.Configs.Audio;
 using UnityEngine;
+using UnityEngine.Audio;
 
 namespace Game.Scripts.Services.Audio
 {
@@ -12,5 +13,6 @@ namespace Game.Scripts.Services.Audio
         void SetBusVolume(AudioBus bus, float linear);
         float GetBusVolume(AudioBus bus);
         void StopAll(float fadeOut = 0f);
+        void TransitionTo(AudioMixerSnapshot snapshot, float seconds);
     }
 }

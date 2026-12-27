@@ -3,6 +3,7 @@ using Game.Scripts.Configs;
 using Game.Scripts.Configs.Scenario;
 using Game.Scripts.ECS.Systems;
 using Game.Scripts.ECS.Systems.Anomalies;
+using Game.Scripts.ECS.Systems.Atmosphere;
 using Game.Scripts.ECS.Systems.Audio;
 using Game.Scripts.ECS.Systems.Camera;
 using Game.Scripts.ECS.Systems.Cursor;
@@ -14,10 +15,13 @@ using Game.Scripts.ECS.Systems.Fear;
 using Game.Scripts.ECS.Systems.Inspect;
 using Game.Scripts.ECS.Systems.Interaction;
 using Game.Scripts.ECS.Systems.Items;
+using Game.Scripts.ECS.Systems.Lighting;
 using Game.Scripts.ECS.Systems.Objectives;
+using Game.Scripts.ECS.Systems.Peepholes;
 using Game.Scripts.ECS.Systems.Scenario;
 using Game.Scripts.ECS.Systems.Thoughts;
 using Game.Scripts.ECS.Systems.Transition;
+using Game.Scripts.ECS.Systems.Unseen;
 using Game.Scripts.ECS.Systems.Walk;
 using Game.Scripts.Services.DayProgress;
 using Game.Scripts.Services.Audio;
@@ -50,6 +54,7 @@ namespace Game.Scripts.ECS
         private readonly DiaryView _diaryView;
         private EcsSystems _systems;
         private DayScenario _dayScenario;
+        private float _tension;
 
         public EcsStartup(IInputService inputService, IEcsWorldProvider ecsWorldProvider, GameConfigs gameConfigs,
             InteractionPromptView interactionPromptView, DialoguePlayer thoughtPlayer, ScreenFadeView screenFadeView,
@@ -94,6 +99,7 @@ namespace Game.Scripts.ECS
         {
             _systems = new EcsSystems(_ecsWorldProvider.World);
             _dayScenario = _gameConfigs.FindDayScenario(_dayProgress.CurrentDay);
+            _tension = _dayScenario != null ? _dayScenario.Tension : 0f;
             if (_dayScenario != null)
                 _diary.BeginDay(_dayScenario.Day, _dayScenario.Diary);
             
@@ -114,7 +120,8 @@ namespace Game.Scripts.ECS
                 .Add(new ObjectiveDebugSystem())
                 .Add(new ScenarioDebugSystem(_dayScenario))
                 .Add(new DayDebugSystem(_dayProgress))
-                .Add(new DiaryDebugSystem());
+                .Add(new DiaryDebugSystem())
+                .Add(new FearDebugSystem(_gameConfigs.FearConfig));
 #endif
             _systems.Add(new DayIntroSystem(_gameConfigs.DayFlowConfig, _dayIntroView, _audio,
                 _dayProgress.CurrentDay, _dayScenario != null));
@@ -123,21 +130,31 @@ namespace Game.Scripts.ECS
         private void AddSimulationSystems()
         {
             _systems
+                .Add(new FearEffectsSystem(_gameConfigs.FearConfig))
                 .Add(new PlayerMovementSystem(_gameConfigs.PlayerConfig))
                 .Add(new FirstPersonLookRotationSystem(_gameConfigs.PlayerConfig))
                 .Add(new WalkCycleSystem(_gameConfigs.PlayerConfig))
                 .Add(new FootstepDetectSystem())
+                .Add(new FootstepEchoSystem(_gameConfigs.AudioConfig, EchoChanceScale()))
                 .Add(new InteractionRaycastSystem())
                 .Add(new AnomalySightSystem())
+                .Add(new UnseenChangeSystem())
+                .Add(new UnseenChangeApplySystem(_audio))
                 .Add(new BedFocusSystem())
                 .Add(new InteractionRequestSystem())
+                .Add(new InteractTremorSystem())
                 .Add(new ScenarioGateSystem(_gameConfigs.ScenarioConfig, _thoughtPlayer))
                 .Add(new DiaryInteractionSystem(_diary))
                 .Add(new DiaryWindowSystem(_inputService, _diaryView))
                 .Add(new DiaryClosedSystem(_dayScenario))
+                .Add(new PeepholeViewSystem(_inputService, _gameConfigs.PeepholeConfig))
+                .Add(new PeepholeInteractionSystem(_audio))
                 .Add(new InspectSystem())
                 .Add(new PickupSystem())
                 .Add(new DoorInteractionSystem(_audio))
+                .Add(new DoorHoldSystem(_gameConfigs.DoorConfig, _audio))
+                .Add(new DoorLockPointSystem())
+                .Add(new LightSwitchSystem(_audio))
                 .Add(new BedSystem(_gameConfigs.AudioConfig, _audio, _dayProgress.CurrentDay))
                 .Add(new FadeActionSystem(_gameConfigs.ScreenFadeConfig, _screenFadeView, _audio))
                 .Add(new KeyHookSystem())
@@ -150,9 +167,16 @@ namespace Game.Scripts.ECS
                 .Add(new DayFlowSystem(_gameConfigs, _dayProgress, _sceneLoader, _screenFadeView, _endScreenView, _diary, _audio))
                 .Add(new GravitySystem())
                 .Add(new FearZoneContactSystem())
+                .Add(new PlayerIlluminationSystem(_gameConfigs.FearConfig))
+                .Add(new AnomalyGazeSystem(_gameConfigs.FearConfig))
+                .Add(new ExposedBackSystem(_gameConfigs.FearConfig))
+                .Add(new FearSourceSystem(_gameConfigs.FearConfig))
+                .Add(new FearRecoverySystem(_gameConfigs.FearConfig))
                 .Add(new FearFactorSystem(_gameConfigs.FearConfig))
+                .Add(new ScareBudgetSystem(_gameConfigs.FearConfig))
+                .Add(new ScareSequenceSystem(_gameConfigs.FearConfig))
                 .Add(new ScareRequestSystem(_gameConfigs.FearConfig))
-                .Add(new TransitionDoorInteractionSystem())
+                .Add(new TransitionDoorInteractionSystem(_audio))
                 .Add(new TransitionSystem(_gameConfigs.ScreenFadeConfig, _gameConfigs.DayFlowConfig, _screenFadeView, _audio));
         }
 
@@ -160,6 +184,7 @@ namespace Game.Scripts.ECS
         {
             var thoughtPlayback = new ThoughtPlaybackSystem(_thoughtPlayer);
             _systems
+                .Add(new DayTensionApplySystem(_gameConfigs.AtmosphereConfig, _tension))
                 .Add(new ClearCameraOffsetSystem())
                 .Add(new CameraWalkBobSystem())
                 .Add(new CameraFearShakeSystem())
@@ -167,19 +192,33 @@ namespace Game.Scripts.ECS
                 .Add(new FearPostProcessSystem(_gameConfigs.FearConfig))
                 .Add(new CameraCutsceneSystem())
                 .Add(new CameraApplySystem())
+                .Add(new PeepholeCameraSystem(_gameConfigs.PeepholeConfig))
                 .Add(new PickupViewSystem())
                 .Add(new OutlineViewSystem())
                 .Add(new DoorCloseOnFadeSystem(_screenFadeView))
                 .Add(new DoorAnimationSystem())
+                .Add(new DoorLockPointAvailabilitySystem())
+                .Add(new AnomalyLightFlickerSystem(_gameConfigs.AtmosphereConfig))
                 .Add(new BackgroundAudioSystem(_gameConfigs.AudioConfig, _audio))
                 .Add(new FootstepAudioSystem(_gameConfigs.AudioConfig, _audio))
+                .Add(new FootstepEchoAudioSystem(_gameConfigs.AudioConfig, _audio))
                 .Add(new FearBreathSystem(_gameConfigs.AudioConfig, _gameConfigs.FearConfig, _audio))
-                .Add(new AmbientEmitterSystem(_gameConfigs.FearConfig, _audio, _dayProgress.CurrentDay))
+                .Add(new ScareAudioSystem(_gameConfigs.AudioConfig, _gameConfigs.FearConfig, _audio))
+                .Add(new FalseAlarmAudioSystem(_gameConfigs.AudioConfig, _gameConfigs.FearConfig, _audio))
+                .Add(new AmbientEmitterSystem(_gameConfigs.FearConfig, _audio, _dayProgress.CurrentDay, AmbientIntervalScale()))
                 .Add(new CursorLockSystem())
                 .Add(new InteractionPromptViewSystem(_interactionPromptView))
+                .Add(new InteractHoldIndicatorSystem(_interactionPromptView))
                 .Add(new ObjectiveSystem(_objectivesView, _thoughtPlayer, thoughtPlayback))
+                .Add(new ThoughtFearVariantSystem(_gameConfigs.FearConfig))
                 .Add(thoughtPlayback);
         }
+
+        private float EchoChanceScale() =>
+            _gameConfigs.AtmosphereConfig != null ? _gameConfigs.AtmosphereConfig.EchoChanceScale(_tension) : 1f;
+
+        private float AmbientIntervalScale() =>
+            _gameConfigs.AtmosphereConfig != null ? _gameConfigs.AtmosphereConfig.AmbientIntervalScale(_tension) : 1f;
 
         private void AddDebugSystems()
         {
@@ -199,6 +238,9 @@ namespace Game.Scripts.ECS
                 .Add(new ClearDiaryOpenRequestSystem())
                 .Add(new ClearDiaryClosedSystem())
                 .Add(new ClearScareRequestSystem())
+                .Add(new ClearScarePhaseChangedSystem())
+                .Add(new ClearFalseAlarmRequestSystem())
+                .Add(new ClearUnseenChangeTriggeredSystem())
                 .Add(new ClearThoughtRequestSystem())
                 .Add(new ClearObjectiveShowRequestSystem())
                 .Add(new ClearObjectiveCompleteRequestSystem())

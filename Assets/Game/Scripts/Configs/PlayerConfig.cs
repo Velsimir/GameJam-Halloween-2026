@@ -20,7 +20,7 @@ namespace Game.Scripts.Configs
         
         [Space] 
         [Header("Interaction")]
-        [SerializeField] private float _interactionDistance = 5f;
+        [SerializeField] private float _interactionDistance = 2.5f;
         [SerializeField] private LayerMask _interactionLayer;
         [SerializeField] private float _sphereCastRadius = 0.2f;
 

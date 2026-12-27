@@ -26,6 +26,23 @@ MonoBehaviour:
   _background: {fileID: 11400000, guid: 72fed6cad16e68b4887b69f0a26781c5, type: 2}
   _footstep: {fileID: 11400000, guid: a02f8c526e90a764f97a468e0504daa4, type: 2}
   _footstepPan: 0.25
+  _echoSound: {fileID: 11400000, guid: 8e3ddf0b719f877438fada371fbf2917, type: 2}
+  _echoDelayMin: 0.35
+  _echoDelayMax: 0.5
+  _echoVolume: 0.45
+  _echoPitch: 0.92
+  _echoDistance: 3.5
+  _echoSideOffset: 0.3
+  _echoStopGap: 0.8
+  _echoExtraChance: 0.35
+  _echoExtraDelayMin: 0.15
+  _echoExtraDelayMax: 0.45
+  _normalSnapshot: {fileID: 24500006, guid: 2a74c880a206e4041b0f88ce9ad9fb57, type: 2}
+  _scareSilenceSnapshot: {fileID: -4369375695892398697, guid: 2a74c880a206e4041b0f88ce9ad9fb57, type: 2}
+  _scareTailSnapshot: {fileID: 4226635486060891521, guid: 2a74c880a206e4041b0f88ce9ad9fb57, type: 2}
+  _scareSting: {fileID: 11400000, guid: 09cf6f88a8046a145b7074f5fb27df37, type: 2}
+  _scareHeartbeat: {fileID: 11400000, guid: 0cfcfd6356b03bd4a8b761116fb96501, type: 2}
+  _falseAlarm: {fileID: 11400000, guid: b98a7593362a9224db9dc6859ddfe335, type: 2}
   _breath: {fileID: 11400000, guid: 110871f8209d190459048658ed42ac69, type: 2}
   _breathStartFear: 0.15
   _breathStopFear: 0.08

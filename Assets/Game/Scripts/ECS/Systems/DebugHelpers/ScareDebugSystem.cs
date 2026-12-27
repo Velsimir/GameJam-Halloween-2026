@@ -21,7 +21,11 @@ namespace Game.Scripts.ECS.Systems.DebugHelpers
             Keyboard keyboard = Keyboard.current;
             if (keyboard == null || keyboard.f2Key.wasPressedThisFrame == false) return;
 
-            _pool.Add(_world.NewEntity()).Strength = 1f;
+            bool budgeted = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
+            ref ScareRequest request = ref _pool.Add(_world.NewEntity());
+            request.Strength = 1f;
+            request.Prepare = true;
+            request.IgnoreBudget = budgeted == false;
         }
     }
 }

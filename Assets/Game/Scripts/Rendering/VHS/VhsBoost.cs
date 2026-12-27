@@ -18,6 +18,7 @@ namespace Game.Scripts.Rendering.VHS
         private float _pulseHold;
         private float _pulseRelease;
         private float _pulseTime = float.MaxValue;
+        private float _baseline;
 
         public float Weight { get; private set; }
 
@@ -44,7 +45,7 @@ namespace Game.Scripts.Rendering.VHS
 
             float pulse = EvaluatePulse(dt);
 
-            Apply(Mathf.Max(_smoothedWeight, pulse));
+            Apply(Mathf.Max(_baseline, Mathf.Max(_smoothedWeight, pulse)));
         }
 
         public void Pulse(float peak, float attack, float hold, float release)
@@ -62,13 +63,18 @@ namespace Game.Scripts.Rendering.VHS
             _smoothTime = smoothTime;
         }
 
+        public void SetBaseline(float weight)
+        {
+            _baseline = Mathf.Clamp01(weight);
+        }
+
         public void Clear()
         {
             _targetWeight = 0f;
             _smoothedWeight = 0f;
             _smoothVelocity = 0f;
             _pulseTime = float.MaxValue;
-            Apply(0f);
+            Apply(_baseline);
         }
 
         private float EvaluatePulse(float dt)

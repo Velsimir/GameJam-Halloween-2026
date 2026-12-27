@@ -23,8 +23,15 @@ namespace Game.Scripts.Configs
 
         [SerializeField] private AudioConfig _audioConfig;
 
+        [SerializeField] private DoorConfig _doorConfig;
+        [SerializeField] private PeepholeConfig _peepholeConfig;
+        [SerializeField] private AtmosphereConfig _atmosphereConfig;
+
         public DayFlowConfig DayFlowConfig => _dayFlowConfig;
         public AudioConfig AudioConfig => _audioConfig;
+        public DoorConfig DoorConfig => _doorConfig;
+        public PeepholeConfig PeepholeConfig => _peepholeConfig;
+        public AtmosphereConfig AtmosphereConfig => _atmosphereConfig;
 
         public DayScenario FindNextDayScenario(int day)
         {

@@ -8,6 +8,8 @@ namespace Game.Scripts.Rendering.VHS
 
         void SetTarget(float weight, float smoothTime);
 
+        void SetBaseline(float weight);
+
         void Clear();
     }
 }

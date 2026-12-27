@@ -8,11 +8,13 @@ namespace Game.Scripts.Configs.Scenario
     {
         [SerializeField, Min(1)] private int _day = 1;
         [SerializeField] private string _titleKey;
+        [SerializeField, Range(0f, 1f), Tooltip("Напряжённость дня: VHS, мигание ламп, плотность случайных звуков, эхо шагов")] private float _tension;
         [SerializeField] private DiaryDayEntry _diary = new DiaryDayEntry();
         [SerializeField] private List<DayStep> _steps = new List<DayStep>();
 
         public int Day => _day;
         public string TitleKey => _titleKey;
+        public float Tension => _tension;
         public DiaryDayEntry Diary => _diary;
         public IReadOnlyList<DayStep> Steps => _steps;
 

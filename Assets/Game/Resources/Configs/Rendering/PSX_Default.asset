@@ -18,13 +18,13 @@ MonoBehaviour:
     m_Value: 1
   VerticalResolution:
     m_OverrideState: 1
-    m_Value: 240
+    m_Value: 76
   ColorLevels:
     m_OverrideState: 1
     m_Value: 32
   DitherStrength:
     m_OverrideState: 1
-    m_Value: 0.6
+    m_Value: 0.68
   DitherScale:
     m_OverrideState: 1
     m_Value: 1

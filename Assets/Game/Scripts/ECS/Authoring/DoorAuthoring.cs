@@ -29,6 +29,9 @@ namespace Game.Scripts.ECS.Authoring
         [SerializeField] private string _lockNoItemThoughtKey = "ui.thought.door_lock_no_keys";
         [SerializeField] private SoundDefinition _openSound;
         [SerializeField] private SoundDefinition _closeSound;
+        [SerializeField, Tooltip("Удержание E медленно приоткрывает дверь")] private bool _holdToCreep = true;
+
+        protected virtual bool AllowCreep => _holdToCreep;
 
         protected override void AddSpecificTag(EcsWorld world, int entity)
         {
@@ -70,6 +73,9 @@ namespace Game.Scripts.ECS.Authoring
                 lockable.LockDoneThoughtKey = _lockDoneThoughtKey;
                 lockable.NoItemThoughtKey = _lockNoItemThoughtKey;
             }
+
+            if (AllowCreep && world.GetPool<LockableDoor>().Has(entity) == false)
+                world.GetPool<DoorCreepable>().Add(entity);
 
             var promptPool = world.GetPool<InteractionPrompt>();
             if (promptPool.Has(entity) == false)

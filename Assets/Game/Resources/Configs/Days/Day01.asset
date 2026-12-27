@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Configs.Scenario.DayScenario
   _day: 1
   _titleKey: ui.day.title
+  _tension: 0.1
   _diary:
     _dateOverride: 
     _narrativeKeys:

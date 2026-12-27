@@ -21,6 +21,8 @@ namespace Game.Scripts.ECS.Systems.Doors
         private EcsPool<DoorRattle> _poolRattle;
         private EcsPool<Acting> _poolActing;
         private EcsPool<InteractionPrompt> _poolPrompt;
+        private EcsPool<DoorCreepable> _poolCreepable;
+        private EcsPool<DoorHold> _poolHold;
 
         public DoorInteractionSystem(IAudioService audio)
         {
@@ -40,6 +42,8 @@ namespace Game.Scripts.ECS.Systems.Doors
             _lockableFilter = _world.Filter<Door>().Inc<LockableDoor>().End();
             _poolLockable = _world.GetPool<LockableDoor>();
             _poolScenarioActive = _world.GetPool<ScenarioActive>();
+            _poolCreepable = _world.GetPool<DoorCreepable>();
+            _poolHold = _world.GetPool<DoorHold>();
         }
 
         public void Run(IEcsSystems systems)
@@ -67,6 +71,13 @@ namespace Game.Scripts.ECS.Systems.Doors
 
                 if (TryLock(entity, ref door))
                     continue;
+
+                if (_poolCreepable.Has(entity))
+                {
+                    if (_poolHold.Has(entity) == false)
+                        _poolHold.Add(entity);
+                    continue;
+                }
 
                 door.IsOpen = !door.IsOpen;
                 _audio.PlayOn(door.IsOpen ? door.OpenSound : door.CloseSound, door.Pivot);

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Velsi.Typecraft.Dialogue;
+using Velsi.Typecraft.Text;
 
 namespace Game.Scripts.ECS.Extensions
 {
@@ -10,9 +11,35 @@ namespace Game.Scripts.ECS.Extensions
         private const float HoldSeconds = 3f;
 
         private static readonly Dictionary<string, DialogueAsset> Cache = new Dictionary<string, DialogueAsset>();
+        private static readonly Dictionary<DialogueAsset, string> Keys = new Dictionary<DialogueAsset, string>();
+        private static readonly Dictionary<string, bool> Existing = new Dictionary<string, bool>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetCache() => Cache.Clear();
+        private static void ResetCache()
+        {
+            Cache.Clear();
+            Keys.Clear();
+            Existing.Clear();
+        }
+
+        public static bool TryGetKey(DialogueAsset asset, out string key)
+        {
+            key = null;
+            return asset != null && Keys.TryGetValue(asset, out key);
+        }
+
+        public static bool HasKey(string key)
+        {
+            if (string.IsNullOrEmpty(key)) return false;
+            if (Existing.TryGetValue(key, out bool known)) return known;
+
+            bool found = false;
+            ITextSource source = Velsi.Typecraft.Typecraft.Settings != null ? Velsi.Typecraft.Typecraft.Settings.TextSource : null;
+            source?.Request(Table, key, source.BaseLocale, entry => found = entry.Found);
+
+            Existing[key] = found;
+            return found;
+        }
 
         public static DialogueAsset Get(string key)
         {
@@ -30,6 +57,7 @@ namespace Game.Scripts.ECS.Extensions
             line.Next = end.Id;
 
             Cache[key] = asset;
+            Keys[asset] = key;
             return asset;
         }
     }

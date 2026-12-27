@@ -1,6 +1,7 @@
 using Game.Scripts.ECS.Components.DayObjects;
 using Game.Scripts.ECS.Components.Diary;
 using Game.Scripts.ECS.Components.Input;
+using Game.Scripts.ECS.Components.Peepholes;
 using Game.Scripts.ECS.Components.Player;
 using Game.Scripts.ECS.Components.Scenario;
 using Game.Scripts.ECS.Components.Transition;
@@ -19,6 +20,7 @@ namespace Game.Scripts.ECS.Systems.Cursor
         private EcsPool<LyingInBed> _lyingPool;
         private EcsPool<DayIntro> _introPool;
         private EcsPool<DayChanging> _dayChangingPool;
+        private EcsPool<PeepholeViewing> _peepholePool;
         private bool? _applied;
 
         public void Init(IEcsSystems systems)
@@ -32,6 +34,7 @@ namespace Game.Scripts.ECS.Systems.Cursor
             _lyingPool = world.GetPool<LyingInBed>();
             _introPool = world.GetPool<DayIntro>();
             _dayChangingPool = world.GetPool<DayChanging>();
+            _peepholePool = world.GetPool<PeepholeViewing>();
         }
 
         public void Run(IEcsSystems systems)
@@ -42,7 +45,8 @@ namespace Game.Scripts.ECS.Systems.Cursor
             foreach (int entity in _playerFilter)
             {
                 bool scripted = _transitioningPool.Has(entity) || _fadeActionPool.Has(entity) || _lyingPool.Has(entity)
-                                || _introPool.Has(entity) || _dayChangingPool.Has(entity);
+                                || _introPool.Has(entity) || _dayChangingPool.Has(entity)
+                                || _peepholePool.Has(entity);
                 bool blocked = _blockedPool.Has(entity) && scripted == false;
                 if (_applied == blocked) return;
 
